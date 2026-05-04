@@ -1,7 +1,7 @@
 ﻿'use client'
 import { useState } from 'react'
 import WorkspaceCanvas from '@/components/WorkspaceCanvas'
-import { ResolvedPanel } from '@/lib/types'
+import { ResolvedPanel, TemplateName } from '@/lib/types'
 
 type AppState = 'idle' | 'generating' | 'workspace'
 
@@ -16,6 +16,7 @@ export default function Home() {
   const [state, setState] = useState<AppState>('idle')
   const [intent, setIntent] = useState('')
   const [panels, setPanels] = useState<ResolvedPanel[]>([])
+  const [template, setTemplate] = useState<TemplateName>('single_focus')
   const [workspaceTitle, setWorkspaceTitle] = useState('')
   const [suggestedActions, setSuggestedActions] = useState<string[]>([])
   const [error, setError] = useState<string | null>(null)
@@ -35,6 +36,7 @@ export default function Home() {
       if (!res.ok) throw new Error(data.error ?? 'Unbekannter Fehler')
 
       setPanels(data.resolved)
+      setTemplate(data.workspace.template)
       setWorkspaceTitle(data.workspace.title)
       setSuggestedActions(data.workspace.suggested_actions ?? [])
       setState('workspace')
@@ -64,7 +66,7 @@ export default function Home() {
           </div>
         </div>
         <div className="flex-1 min-h-0">
-          <WorkspaceCanvas panels={panels} />
+          <WorkspaceCanvas panels={panels} template={template} />
         </div>
       </div>
     )

@@ -9,13 +9,18 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Intent zu kurz' }, { status: 400 })
   }
 
-  const workspace = await generateWorkspace(intent.trim())
+  try {
+    const workspace = await generateWorkspace(intent.trim())
 
-  const validationError = validateWorkspace(workspace)
-  if (validationError) {
-    return NextResponse.json({ error: `Validation: ${validationError}` }, { status: 422 })
+    const validationError = validateWorkspace(workspace)
+    if (validationError) {
+      return NextResponse.json({ error: `Validation: ${validationError}` }, { status: 422 })
+    }
+
+    const resolved = resolveLayout(workspace)
+    return NextResponse.json({ workspace, resolved })
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Generierung fehlgeschlagen'
+    return NextResponse.json({ error: message }, { status: 500 })
   }
-
-  const resolved = resolveLayout(workspace)
-  return NextResponse.json({ workspace, resolved })
 }

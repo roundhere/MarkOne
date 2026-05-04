@@ -1,4 +1,5 @@
-﻿'use client'
+'use client'
+import { useState } from 'react'
 
 function extractYouTubeId(url: string): string | null {
   const patterns = [
@@ -14,12 +15,23 @@ function extractYouTubeId(url: string): string | null {
 }
 
 export default function VideoPanel({ title, url }: { title: string; url?: string }) {
-  const videoId = url ? extractYouTubeId(url) : null
+  const [inputUrl, setInputUrl] = useState(url ?? '')
+  const [activeUrl, setActiveUrl] = useState(url ?? '')
+
+  const videoId = activeUrl ? extractYouTubeId(activeUrl) : null
 
   return (
     <div className="flex flex-col h-full">
-      <div className="px-3 py-2 border-b border-neutral-700 text-xs font-medium text-neutral-400 uppercase tracking-wider shrink-0">
-        {title}
+      <div className="px-3 py-2 border-b border-neutral-700 text-xs font-medium text-neutral-400 uppercase tracking-wider shrink-0 flex items-center justify-between">
+        <span>{title}</span>
+        {videoId && (
+          <button
+            onClick={() => { setActiveUrl(''); setInputUrl('') }}
+            className="text-neutral-600 hover:text-neutral-400 transition-colors"
+          >
+            &times;
+          </button>
+        )}
       </div>
       <div className="flex-1 relative bg-black">
         {videoId ? (
@@ -30,11 +42,27 @@ export default function VideoPanel({ title, url }: { title: string; url?: string
             allowFullScreen
           />
         ) : (
-          <div className="absolute inset-0 flex items-center justify-center text-neutral-600 text-sm">
-            <div className="text-center">
-              <div className="text-4xl mb-2">?</div>
-              <div className="font-medium">{title}</div>
-              <div className="text-xs mt-1 text-neutral-700">Fuege eine YouTube-URL ein</div>
+          <div className="absolute inset-0 flex items-center justify-center p-4">
+            <div className="w-full max-w-sm text-center">
+              <div className="text-4xl mb-3 text-neutral-700">&#9654;</div>
+              <div className="font-medium text-neutral-500 mb-4 text-sm">{title}</div>
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  value={inputUrl}
+                  onChange={(e) => setInputUrl(e.target.value)}
+                  onKeyDown={(e) => e.key === 'Enter' && setActiveUrl(inputUrl.trim())}
+                  placeholder="YouTube-URL einfuegen..."
+                  className="flex-1 bg-neutral-900 border border-neutral-700 rounded-lg px-3 py-1.5 text-xs text-neutral-300 placeholder-neutral-600 outline-none focus:border-neutral-500 transition-colors"
+                />
+                <button
+                  onClick={() => setActiveUrl(inputUrl.trim())}
+                  disabled={!inputUrl.trim()}
+                  className="bg-white text-neutral-900 text-xs font-medium px-3 py-1.5 rounded-lg disabled:opacity-30 hover:bg-neutral-200 transition-all active:scale-95"
+                >
+                  Laden
+                </button>
+              </div>
             </div>
           </div>
         )}

@@ -42,19 +42,34 @@ ip route show default | grep -oP '(?<=via )\S+'
 - Kein Panel halluziniert (z.B. kein Video wenn nicht erwähnt) ✓
 - Generierung unter ~10 Sekunden ✓
 
-### 2. Beispiel-Buttons
+### 2. YouTube-Video laden
+Im VideoPanel auf den Placeholder klicken → YouTube-URL einfügen → Enter oder "Laden".
+Unterstützte Formate:
+- `https://www.youtube.com/watch?v=VIDEO_ID`
+- `https://youtu.be/VIDEO_ID`
+
+Mit `×` oben rechts im Panel-Header das Video zurücksetzen.
+
+### 3. PDF laden
+Im PDFPanel auf den Placeholder klicken:
+- **"PDF-Datei auswählen"** → lokale Datei, kein Upload nötig (läuft im Browser via `createObjectURL`)
+- **URL-Feld** → z.B. öffentlich zugängliches PDF
+
+Mit `×` oben rechts im Panel-Header zurücksetzen.
+
+### 4. Panels verschieben (Swap)
+Den **dünnen Streifen ganz oben** an jedem Panel greifen (wird blau beim Hover) → auf ein anderes Panel ziehen → Positionen tauschen. URL-State bleibt dabei erhalten.
+
+### 5. Panels skalieren (Resize)
+Die **blauen Trennbalken zwischen Panels** ziehen → Größen frei anpassen. Funktioniert horizontal und vertikal.
+
+### 6. Beispiel-Buttons
 Die vier Buttons unten auf der Startseite klicken → füllen die Textarea vor.
 
-### 3. Tastaturkürzel
+### 7. Tastaturkürzel
 `Ctrl+Enter` (oder `Cmd+Enter`) → startet die Generierung direkt aus der Textarea.
 
-### 4. Panel-Typen prüfen
-- **NotesPanel** (type: notes) → Textarea zum Tippen, scrollbar
-- **VideoPanel** (type: video) → YouTube-Placeholder (URL nötig für echtes Video)
-- **PDFPanel** (type: pdf/web) → PDF-Placeholder
-- **CalculatorPanel** (type: calculator) → voll funktionsfähig, inkl. Klammern
-
-### 5. API direkt testen (optional)
+### 8. API direkt testen (optional)
 ```bash
 curl -X POST http://localhost:3000/api/generate-workspace \
   -H "Content-Type: application/json" \
@@ -63,15 +78,13 @@ curl -X POST http://localhost:3000/api/generate-workspace \
 
 Antwort enthält `workspace` (raw LLM-Output) + `resolved` (mit x/y/w/h Positionen).
 
-### 6. „Neuer Workspace" Button
+### 9. „Neuer Workspace" Button
 Im Workspace oben rechts → zurück zur Startseite.
 
 ---
 
 ## Bekannte Einschränkungen (PoC)
 
-- YouTube-URL muss manuell ins `config.url` Feld (kein UI dafür noch)
-- PDF-Upload noch nicht implementiert — Placeholder
 - Kein Persistence (Session geht beim Reload verloren)
 - Ollama-Gateway-IP ändert sich nach WSL-Neustart
 
@@ -85,7 +98,13 @@ app/api/generate-workspace/route.ts   → API: Ollama + Validation + Layout
 lib/generate.ts                       → Ollama-Call + Prompt + JSON-Schema
 lib/templates.ts                      → 6 Templates + resolveLayout()
 lib/types.ts                          → TypeScript-Typen
-components/WorkspaceCanvas.tsx        → CSS-Grid 12×12 Renderer
+components/WorkspaceCanvas.tsx        → react-resizable-panels Renderer + Drag-Swap
 components/panels/                    → NotesPanel, VideoPanel, PDFPanel, CalculatorPanel
 .env.local                            → OLLAMA_BASE_URL + OLLAMA_MODEL
 ```
+
+---
+
+## Dependencies
+
+- `react-resizable-panels` — Panel-Resize (Group/Panel/Separator API, nicht PanelGroup/PanelResizeHandle)

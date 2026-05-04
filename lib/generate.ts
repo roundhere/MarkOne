@@ -108,5 +108,8 @@ export async function generateWorkspace(intent: string): Promise<GeneratedWorksp
   }
 
   const data = await response.json()
+  if (!data.response) {
+    throw new Error(`Ollama: leere Antwort (model=${process.env.OLLAMA_MODEL ?? 'gemma3:12b'})`)
+  }
   return JSON.parse(data.response) as GeneratedWorkspace
 }
