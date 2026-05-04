@@ -1,0 +1,44 @@
+﻿{"title": "Analysis Lernen mit 3blue1brown und Skript",
+ "intent_summary": "Der Nutzer möchte Analysis lernen und nutzt dafür eine YouTube-Vorlesung von 3blue1brown und ein eigenes Skript-PDF.",
+ "panels": [
+  {
+   "id": "3blue1brown_video",
+   "type": "video",
+   "position": {"x": 0, "y": 0, "w": 6, "h": 6},
+   "title": "3blue1brown - Analysis Vorlesung",
+   "config": {
+    "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3TQ"
+   }
+  },
+  {
+   "id": "skript_pdf",
+   "type": "pdf",
+   "position": {"x": 6, "y": 0, "w": 6, "h": 6},
+   "title": "Eigenes Analysis Skript",
+   "config": {
+    "url": "path/to/user/script.pdf"
+   }
+  },
+  {
+   "id": "notes",
+   "type": "notes",
+   "position": {"x": 0, "y": 6, "w": 12, "h": 6},
+   "title": "Notizen",
+   "config": {}
+  },
+  {
+   "id": "calculator",
+   "type": "calculator",
+   "position": {"x": 0, "y": 11, "w": 12, "h": 1},
+   "title": "Rechner",
+   "config": {}
+  }
+ ],
+ "suggested_actions": [
+  "Schaue dir das erste Video von 3blue1brown an und notiere die wichtigsten Definitionen in den Notizen.",
+  "Lies die ersten Seiten deines Skripts und vergleiche sie mit dem Video.",
+  "Nutze den Rechner, um einfache Ableitungen zu üben.",
+  "Füge dem Notiz-Panel eine Gliederung der Analysis-Themen hinzu."
+ ]
+}
+

@@ -1,0 +1,57 @@
+{
+  "type": "object",
+  "required": ["title", "intent_summary", "template", "panels"],
+  "properties": {
+    "title": { "type": "string" },
+    "intent_summary": { "type": "string" },
+    "template": {
+      "type": "string",
+      "enum": [
+        "single_focus",
+        "dual_focus",
+        "triple_parallel",
+        "focus_with_tools",
+        "video_study",
+        "writing"
+      ]
+    },
+    "panels": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["slot", "type", "title"],
+        "properties": {
+          "slot": {
+            "type": "string",
+            "enum": [
+              "main", "notes", "left", "right",
+              "source1", "source2", "source3",
+              "tool", "video", "source",
+              "refs", "refs_extra", "writing"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "enum": ["video", "pdf", "notes", "calculator", "web", "chat", "transcript"]
+          },
+          "title": { "type": "string" },
+          "config": {
+            "type": "object",
+            "properties": {
+              "url": { "type": "string" },
+              "query": { "type": "string" },
+              "placeholder": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "suggested_actions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "maxItems": 4
+    }
+  }
+}

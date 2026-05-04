@@ -1,0 +1,105 @@
+===== gemma3:4b =====
+Dauer: 12,0s
+{
+  "title": "Klausurvorbereitung Lineare Algebra",
+  "intent_summary": "Vorbereitung auf die Klausur in Lineare Algebra mit Fokus auf alte Klausuren, Formel-Nachschlägen und Taschenrechner.",
+  "panels": [
+    {
+      "id": "panel_1",
+      "type": "video",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "w": 3,
+        "h": 3
+      },
+      "title": "Wichtige Grundlagen & Konzeptüberblick",
+      "config": {
+        "url": "https://example.com/linear-algebra-basics",
+        "placeholder": "Video-Inhalt hier einfügen (z.B. kurz Überblick über Vektoren, Matrizen, Determinanten)",
+        "mode": "autoplay"
+      }
+    },
+    {
+      "id": "panel_2",
+      "type": "pdf",
+      "position": {
+        "x": 3,
+        "y": 0,
+        "w": 3,
+        "h": 3
+      },
+      "title": "Alte Klausuren & Formelsammlung",
+      "config": {
+        "url": "https://example.com/old_exams.pdf",
+        "placeholder": "PDF-Inhalt hier einfügen (Alte Klausuren & wichtige Formeln)",
+        "mode": "embed"
+      }
+    },
+    {
+      "id": "panel_3",
+      "type": "notes",
+      "position": {
+        "x": 0,
+        "y": 3,
+        "w": 3,
+        "h": 3
+      },
+      "title": "Vorläufige Notizen & Anmerkungen",
+      "config": {
+        "placeholder": "Notizen hier eintragen: Wichtige Definitionen, Formeln zur Wiederholung..."
+      }
+    },
+    {
+      "id": "panel_4",
+      "type": "notes",
+      "position": {
+        "x": 3,
+        "y": 3,
+        "w": 3,
+        "h": 3
+      },
+      "title": "Formel-Check & Übungsrechnung",
+      "config": {
+        "placeholder": "Hier können Formeln nachgeschlagen und zur Überprüfung genutzt werden."
+      }
+    },
+    {
+      "id": "panel_5",
+      "type": "calculator",
+      "position": {
+        "x": 6,
+        "y": 0,
+        "w": 3,
+        "h": 3
+      },
+      "title": "Taschenrechner",
+      "config": {
+        "mode": "inline"
+      }
+    },
+    {
+      "id": "panel_6",
+      "type": "notes",
+      "position": {
+        "x": 6,
+        "y": 3,
+        "w": 3,
+        "h": 3
+      },
+      "title": "Lösungsstrategien & Zeitmanagement",
+      "config": {
+        "placeholder": "Wie gehe ich an Aufgaben heran?  Wie verteile ich meine Zeit auf der Klausur?"
+      }
+    }
+  ],
+  "suggested_actions": [
+    "Lies die alten Klausuren durch und identifiziere häufige Fehlerquellen.",
+    "Erstelle eine Tabelle mit den wichtigsten Formeln und definieren Sie diese kurz.",
+    "Beginne mit einfachen Übungsaufgaben, um die Grundlagen zu festigen.",
+    "Nutze den Taschenrechner, um Berechnungen zu überprüfen und Routineaufgaben zu automatisieren."
+  ]
+}
+
+
+===== gemma3:12b =====

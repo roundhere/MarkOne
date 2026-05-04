@@ -1,0 +1,55 @@
+﻿{
+    "intent":  "Ich schreibe einen Aufsatz ueber Klimawandel. Ich habe zwei wissenschaftliche Quellen als PDF, die ich beim Schreiben sehen muss.",
+    "raw":  {
+                "title":  "Aufsatz zum Klimawandel",
+                "intent_summary":  "Schreiben eines Aufsatzes mit zwei PDF-Referenzen.",
+                "template":  "writing",
+                "panels":  [
+                               {
+                                   "slot":  "refs",
+                                   "type":  "pdf",
+                                   "title":  "Referenz 1"
+                               },
+                               {
+                                   "slot":  "refs_extra",
+                                   "type":  "pdf",
+                                   "title":  "Referenz 2"
+                               },
+                               {
+                                   "slot":  "writing",
+                                   "type":  "notes",
+                                   "title":  "Schreibfläche"
+                               }
+                           ]
+            },
+    "validation":  "OK",
+    "resolved":  [
+                     {
+                         "slot":  "refs",
+                         "type":  "pdf",
+                         "title":  "Referenz 1",
+                         "x":  0,
+                         "y":  0,
+                         "w":  4,
+                         "h":  6
+                     },
+                     {
+                         "slot":  "refs_extra",
+                         "type":  "pdf",
+                         "title":  "Referenz 2",
+                         "x":  0,
+                         "y":  6,
+                         "w":  4,
+                         "h":  6
+                     },
+                     {
+                         "slot":  "writing",
+                         "type":  "notes",
+                         "title":  "Schreibfläche",
+                         "x":  4,
+                         "y":  0,
+                         "w":  8,
+                         "h":  12
+                     }
+                 ]
+}

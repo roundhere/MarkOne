@@ -1,0 +1,17 @@
+{"title": "Analysis Lernen mit 3blue1brown und Skript",
+ "intent_summary": "Lerne Analysis mit der YouTube-Vorlesung von 3blue1brown und einem Skript-PDF.",
+ "panels": [
+    {"id": "video", "type": "video", "position": {"x": 0, "y": 0, "w": 6, "h": 6}, "title": "3blue1brown Analysis - Video", "config": {"url": "https://www.youtube.com/watch?v=YOUR_VIDEO_ID"}},
+    {"id": "pdf", "type": "pdf", "position": {"x": 6, "y": 0, "w": 6, "h": 4}, "title": "Analysis Skript", "config": {"url": "YOUR_PDF_URL"}},
+    {"id": "notes", "type": "notes", "position": {"x": 6, "y": 4, "w": 6, "h": 2}, "title": "Notizen"},
+    {"id": "summary", "type": "notes", "position": {"x": 0, "y": 6, "w": 6, "h": 2}, "title": "Zusammenfassung"},
+    {"id": "exercises", "type": "notes", "position": {"x": 0, "y": 8, "w": 6, "h": 4}, "title": "Übungsaufgaben"},
+    {"id": "related_concepts", "type": "notes", "position": {"x": 6, "y": 6, "w": 6, "h": 6}, "title": "Verwandte Konzepte"}
+ ],
+ "suggested_actions": [
+    "Video abspielen und wichtige Punkte im Skript markieren.",
+    "Zusammenfassung des Videos in eigenen Worten schreiben.",
+    "Zusatzübungen zum Thema im Skript bearbeiten.",
+    "Verwandte Konzepte recherchieren und notieren."
+ ]
+}

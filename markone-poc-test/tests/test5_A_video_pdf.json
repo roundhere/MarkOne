@@ -1,0 +1,67 @@
+﻿{
+    "intent":  "Ich will Analysis lernen mit der YouTube-Vorlesung von 3blue1brown und meinem Skript-PDF.",
+    "raw":  {
+                "title":  "Analysis Lernen",
+                "intent_summary":  "YouTube-Vorlesung und Skript-PDF parallel betrachten.",
+                "template":  "dual_focus",
+                "panels":  [
+                               {
+                                   "slot":  "left",
+                                   "type":  "video",
+                                   "title":  "3blue1brown Analysis",
+                                   "config":  {
+                                                  "url":  "https://www.youtube.com/watch?v=YOUR_VIDEO_ID_HERE"
+                                              }
+                               },
+                               {
+                                   "slot":  "right",
+                                   "type":  "pdf",
+                                   "title":  "Analysis Skript",
+                                   "config":  {
+                                                  "url":  "YOUR_PDF_URL_HERE"
+                                              }
+                               },
+                               {
+                                   "slot":  "notes",
+                                   "type":  "notes",
+                                   "title":  "Notizen"
+                               }
+                           ],
+                "suggested_actions":  [
+                                          "Skript beim Video-Ablauf synchronisieren",
+                                          "Wichtige Konzepte in den Notizen festhalten",
+                                          "Schwierige Stellen in den Notizen markieren",
+                                          "Zusätzliche Übungsaufgaben suchen"
+                                      ]
+            },
+    "validation":  "OK",
+    "resolved":  [
+                     {
+                         "slot":  "left",
+                         "type":  "video",
+                         "title":  "3blue1brown Analysis",
+                         "x":  0,
+                         "y":  0,
+                         "w":  6,
+                         "h":  8
+                     },
+                     {
+                         "slot":  "right",
+                         "type":  "pdf",
+                         "title":  "Analysis Skript",
+                         "x":  6,
+                         "y":  0,
+                         "w":  6,
+                         "h":  8
+                     },
+                     {
+                         "slot":  "notes",
+                         "type":  "notes",
+                         "title":  "Notizen",
+                         "x":  0,
+                         "y":  8,
+                         "w":  12,
+                         "h":  4
+                     }
+                 ]
+}

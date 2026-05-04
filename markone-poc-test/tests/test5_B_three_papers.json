@@ -1,0 +1,84 @@
+﻿{
+    "intent":  "Ich schreibe an meiner Bachelorarbeit ueber NLP. Ich muss drei Paper parallel lesen koennen, eigene Notizen mit Zitaten machen, und ab und zu was rechnen.",
+    "raw":  {
+                "title":  "Bachelorarbeit NLP",
+                "intent_summary":  "Schreiben einer Bachelorarbeit mit parallelem Lesen von Papers, Notizen und Rechenwerkzeugen.",
+                "template":  "triple_parallel",
+                "panels":  [
+                               {
+                                   "slot":  "source1",
+                                   "type":  "web",
+                                   "title":  "Paper 1",
+                                   "config":  {
+                                                  "url":  "TODO: URL Paper 1"
+                                              }
+                               },
+                               {
+                                   "slot":  "source2",
+                                   "type":  "web",
+                                   "title":  "Paper 2",
+                                   "config":  {
+                                                  "url":  "TODO: URL Paper 2"
+                                              }
+                               },
+                               {
+                                   "slot":  "source3",
+                                   "type":  "web",
+                                   "title":  "Paper 3",
+                                   "config":  {
+                                                  "url":  "TODO: URL Paper 3"
+                                              }
+                               },
+                               {
+                                   "slot":  "notes",
+                                   "type":  "notes",
+                                   "title":  "Notizen \u0026 Zitate"
+                               }
+                           ],
+                "suggested_actions":  [
+                                          "Paper 1: Abstract lesen und Keywords notieren",
+                                          "Paper 2: Methodik-Abschnitt genauer unter die Lupe nehmen",
+                                          "Paper 3: Ergebnisse und Diskussion vergleichen",
+                                          "Notizen: Zitate mit Seitenzahlen erfassen"
+                                      ]
+            },
+    "validation":  "OK",
+    "resolved":  [
+                     {
+                         "slot":  "source1",
+                         "type":  "web",
+                         "title":  "Paper 1",
+                         "x":  0,
+                         "y":  0,
+                         "w":  4,
+                         "h":  8
+                     },
+                     {
+                         "slot":  "source2",
+                         "type":  "web",
+                         "title":  "Paper 2",
+                         "x":  4,
+                         "y":  0,
+                         "w":  4,
+                         "h":  8
+                     },
+                     {
+                         "slot":  "source3",
+                         "type":  "web",
+                         "title":  "Paper 3",
+                         "x":  8,
+                         "y":  0,
+                         "w":  4,
+                         "h":  8
+                     },
+                     {
+                         "slot":  "notes",
+                         "type":  "notes",
+                         "title":  "Notizen \u0026 Zitate",
+                         "x":  0,
+                         "y":  8,
+                         "w":  12,
+                         "h":  4
+                     }
+                 ]
+}

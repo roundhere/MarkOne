@@ -1,0 +1,61 @@
+﻿{
+    "intent":  "Klausurvorbereitung Lineare Algebra. Ich habe alte Klausuren als PDF, will neben dem Loesen Formeln nachschlagen koennen, und einen Taschenrechner brauchen.",
+    "raw":  {
+                "title":  "Lineare Algebra Klausurvorbereitung",
+                "intent_summary":  "Klausurvorbereitung mit PDF-Klausuren, Formelsuche und Taschenrechner.",
+                "template":  "focus_with_tools",
+                "panels":  [
+                               {
+                                   "slot":  "main",
+                                   "type":  "pdf",
+                                   "title":  "Alte Klausur"
+                               },
+                               {
+                                   "slot":  "notes",
+                                   "type":  "notes",
+                                   "title":  "Notizen"
+                               },
+                               {
+                                   "slot":  "tool",
+                                   "type":  "calculator",
+                                   "title":  "Taschenrechner"
+                               }
+                           ],
+                "suggested_actions":  [
+                                          "PDF-Klausur öffnen",
+                                          "Notizen-Panel aktivieren",
+                                          "Taschenrechner starten",
+                                          "Wichtige Formeln in Notizen festhalten"
+                                      ]
+            },
+    "validation":  "OK",
+    "resolved":  [
+                     {
+                         "slot":  "main",
+                         "type":  "pdf",
+                         "title":  "Alte Klausur",
+                         "x":  0,
+                         "y":  0,
+                         "w":  8,
+                         "h":  8
+                     },
+                     {
+                         "slot":  "notes",
+                         "type":  "notes",
+                         "title":  "Notizen",
+                         "x":  8,
+                         "y":  0,
+                         "w":  4,
+                         "h":  8
+                     },
+                     {
+                         "slot":  "tool",
+                         "type":  "calculator",
+                         "title":  "Taschenrechner",
+                         "x":  0,
+                         "y":  8,
+                         "w":  12,
+                         "h":  4
+                     }
+                 ]
+}

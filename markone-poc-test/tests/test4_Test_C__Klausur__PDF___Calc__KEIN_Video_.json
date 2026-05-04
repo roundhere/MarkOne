@@ -1,0 +1,14 @@
+﻿{"title": "Lineare Algebra Klausurvorbereitung", "intent_summary": "Vorbereitung auf eine Lineare Algebra Klausur mit Fokus auf das Lösen alter Klausuren (PDFs) und Formeln, sowie Nutzung eines Taschenrechners.", "panels": [
+    {"id": "pdf_klausur_1", "type": "pdf", "position": {"x": 0, "y": 0, "w": 6, "h": 6}, "title": "Alte Klausur 1 (PDF)", "config": {"url": "placeholder_pdf_url_1"}},
+    {"id": "pdf_klausur_2", "type": "pdf", "position": {"x": 6, "y": 0, "w": 6, "h": 6}, "title": "Alte Klausur 2 (PDF)", "config": {"url": "placeholder_pdf_url_2"}},
+    {"id": "formeln", "type": "notes", "position": {"x": 0, "y": 6, "w": 6, "h": 6}, "title": "Formelsammlung", "config": {"placeholder": "Hier Formeln einfügen"}},
+    {"id": "calculator", "type": "calculator", "position": {"x": 6, "y": 6, "w": 6, "h": 6}, "title": "Taschenrechner", "config": {"placeholder": "Standard Taschenrechner"}},
+    {"id": "notes_general", "type": "notes", "position": {"x": 0, "y": 1, "w": 12, "h": 5}, "title": "Allgemeine Notizen", "config": {"placeholder": "Notizen zum Stoff"}},
+    {"id": "notes_klausur_1", "type": "notes", "position": {"x": 0, "y": 7, "w": 6, "h": 5}, "title": "Notizen Klausur 1", "config": {"placeholder": "Notizen zu Klausur 1" } }
+  ],
+ "suggested_actions": [
+    "Löse die erste alte Klausur (pdf_klausur_1) und notiere dir die Schwierigkeiten in den allgemeinen Notizen (notes_general).",
+    "Schlage relevante Formeln in der Formelsammlung (formeln) nach, während du die Klausur bearbeitest.",
+    "Nutze den Taschenrechner (calculator) für notwendige Berechnungen.",
+    "Füge wichtige Erkenntnisse und Lösungsansätze zu den Notizen der ersten Klausur (notes_klausur_1) hinzu."
+  ]}

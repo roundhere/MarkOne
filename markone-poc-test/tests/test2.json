@@ -1,0 +1,16 @@
+{"title": "Bachelorarbeit NLP - Workspace",
+ "intent_summary": "Fokus auf paralleles Lesen von Papers, Notizen mit Zitaten und gelegentliche Berechnungen für die Bachelorarbeit.",
+ "panels": [
+    {"id": "paper1", "type": "web", "position": {"x": 0, "y": 0, "w": 4, "h": 4}, "title": "Paper 1"},
+    {"id": "paper2", "type": "web", "position": {"x": 4, "y": 0, "w": 4, "h": 4}, "title": "Paper 2"},
+    {"id": "paper3", "type": "web", "position": {"x": 8, "y": 0, "w": 4, "h": 4}, "title": "Paper 3"},
+    {"id": "notes", "type": "notes", "position": {"x": 0, "y": 4, "w": 6, "h": 4}, "title": "Notizen & Zitate"},
+    {"id": "calculations", "type": "calculator", "position": {"x": 6, "y": 4, "w": 6, "h": 4}, "title": "Berechnungen"},
+    {"id": "outline", "type": "transcript", "position": {"x": 0, "y": 8, "w": 12, "h": 4}, "title": "Gliederung & Fortschritt"}
+ ],
+ "suggested_actions": [
+    "Öffne die drei Papers (Paper 1, Paper 2, Paper 3).",
+    "Starte mit dem Lesen von Paper 1 und mache gleichzeitig Notizen.",
+    "Erstelle eine initiale Gliederung für die Arbeit.",
+    "Richte eine Zitationsmanagement-Software ein (z.B. Zotero, Mendeley)."
+ ]}

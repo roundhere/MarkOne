@@ -1,0 +1,16 @@
+﻿{"title": "NLP Bachelorarbeit Workspace", "intent_summary": "Unterstützung beim Lesen von drei Papers, Notizen mit Zitaten und Berechnungen.", "panels": [
+    {"id": "paper1", "type": "pdf", "position": {"x": 0, "y": 0, "w": 6, "h": 6}, "title": "Paper 1"},
+    {"id": "paper2", "type": "pdf", "position": {"x": 6, "y": 0, "w": 6, "h": 6}, "title": "Paper 2"},
+    {"id": "paper3", "type": "pdf", "position": {"x": 0, "y": 6, "w": 6, "h": 6}, "title": "Paper 3"},
+    {"id": "notes", "type": "notes", "position": {"x": 6, "y": 6, "w": 6, "h": 6}, "title": "Notizen & Zitate"},
+    {"id": "calculator", "type": "calculator", "position": {"x": 0, "y": 10, "w": 12, "h": 2}, "title": "Rechner"},
+    {"id": "chat", "type": "chat", "position": {"x": 0, "y": 10, "w": 2, "h": 2}, "title": "Chat (optional)"}
+  ],
+  "suggested_actions": [
+    "Lade die PDFs in den Workspace und benenne sie eindeutig.",
+    "Erstelle im Notizen-Panel eine Vorlage für Zitate (Autor, Jahr, Seite).",
+    "Teste den Rechner mit einem einfachen Beispiel aus einem der Papers.",
+    "Nutze den Chat, um Fragen zu den Papers zu stellen (falls verfügbar)."
+  ]
+}
+
