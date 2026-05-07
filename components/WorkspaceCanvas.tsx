@@ -1,6 +1,6 @@
 'use client'
 import { useState, useRef } from 'react'
-import { Panel, Group, Separator } from 'react-resizable-panels'
+import Panel, { Group, Separator } from 'react-resizable-panels'
 import { ResolvedPanel, TemplateName } from '@/lib/types'
 import NotesPanel from './panels/NotesPanel'
 import VideoPanel from './panels/VideoPanel'
