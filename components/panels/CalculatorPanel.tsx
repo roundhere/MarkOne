@@ -43,7 +43,7 @@ export default function CalculatorPanel({ title }: { title: string }) {
   ]
 
   return (
-    <div className="flex flex-col h-full bg-neutral-900">
+    <div className="flex flex-col h-full bg-stone-900">
       <div className="px-3 py-2 border-b border-neutral-700 text-xs font-medium text-neutral-400 uppercase tracking-wider shrink-0">
         {title}
       </div>
