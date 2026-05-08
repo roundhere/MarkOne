@@ -23,8 +23,10 @@ function PanelContent({ panel, dragProps }: { panel: ResolvedPanel; dragProps: D
       return <VideoPanel title={panel.title} url={panel.config?.url} dragProps={dragProps} />
     case 'calculator':
       return <CalculatorPanel title={panel.title} dragProps={dragProps} />
-    default:
+    case 'pdf':
       return <PDFPanel title={panel.title} url={panel.config?.url} dragProps={dragProps} />
+    default:
+      return <div className="flex h-full items-center justify-center text-stone-600 text-xs">Unbekannter Panel-Typ: {panel.type}</div>
   }
 }
 
