@@ -108,9 +108,15 @@ export default function Home() {
         </div>
 
         {state === 'generating' && (
-          <p className="mt-4 text-center text-sm text-neutral-600 animate-pulse">
-            Workspace wird generiert...
-          </p>
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-900/80 backdrop-blur-sm">
+            <div className="flex flex-col items-center gap-4 p-6 text-center text-neutral-300 bg-stone-800 rounded-lg border border-stone-700 animate-pulse">
+              <svg className="w-12 h-12 animate-spin" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2" />
+              </svg>
+              <p className="text-sm">Workspace wird generiert...</p>
+              <p className="text-xs italic text-neutral-500">{intent.trim()}</p>
+            </div>
+          </div>
         )}
 
         {error && (
