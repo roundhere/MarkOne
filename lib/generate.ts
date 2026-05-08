@@ -65,7 +65,7 @@ const SCHEMA = {
           },
           type: {
             type: 'string',
-            enum: ['video', 'pdf', 'notes', 'calculator', 'web', 'chat', 'transcript'],
+            enum: ['video', 'pdf', 'notes', 'calculator', 'transcript'],
           },
           title: { type: 'string' },
           config: {
