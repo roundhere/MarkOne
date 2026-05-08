@@ -1,7 +1,9 @@
 ﻿'use client'
 import { useState } from 'react'
 
-export default function CalculatorPanel({ title }: { title: string }) {
+type DragProps = { draggable: true; onDragStart: () => void; onDragEnd: () => void }
+
+export default function CalculatorPanel({ title, dragProps }: { title: string; dragProps?: DragProps }) {
   const [display, setDisplay] = useState('0')
   const [expression, setExpression] = useState('')
 
@@ -44,11 +46,11 @@ export default function CalculatorPanel({ title }: { title: string }) {
 
   return (
     <div className="flex flex-col h-full bg-stone-900">
-      <div className="px-3 py-2 border-b border-neutral-700 text-xs font-medium text-neutral-400 uppercase tracking-wider shrink-0">
+      <div {...(dragProps ?? {})} className="px-3 py-2 border-b border-neutral-700 text-xs font-medium text-neutral-400 uppercase tracking-wider shrink-0 cursor-grab active:cursor-grabbing">
         {title}
       </div>
       <div className="flex-1 flex flex-col p-2 gap-1.5 overflow-auto min-h-0">
-        <div className="bg-neutral-800 rounded p-3 text-right text-neutral-100 text-lg font-mono break-all min-h-[2.5rem]">
+        <div className="bg-stone-800 rounded p-3 text-right text-neutral-100 text-lg font-mono break-all min-h-[2.5rem]">
           {display}
         </div>
         <div className="grid grid-cols-4 gap-1 flex-1">
@@ -62,8 +64,8 @@ export default function CalculatorPanel({ title }: { title: string }) {
                   : btn === 'C'
                   ? 'bg-red-900/50 hover:bg-red-800/50 text-red-300'
                   : ['+', '-', '*', '/'].includes(btn)
-                  ? 'bg-neutral-600 hover:bg-neutral-500 text-neutral-100'
-                  : 'bg-neutral-700 hover:bg-neutral-600 text-neutral-200'
+                  ? 'bg-stone-600 hover:bg-stone-500 text-neutral-100'
+                  : 'bg-stone-700 hover:bg-stone-600 text-neutral-200'
               }`}
             >
               {btn}

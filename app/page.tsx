@@ -48,12 +48,12 @@ export default function Home() {
 
   if (state === 'workspace') {
     return (
-      <div className="flex flex-col h-screen bg-neutral-900">
+      <div className="flex flex-col h-screen bg-stone-900">
         <div className="flex items-center justify-between px-4 py-2 border-b border-neutral-800 shrink-0">
           <span className="text-sm font-medium text-neutral-300 truncate">{workspaceTitle}</span>
           <div className="flex items-center gap-3 shrink-0 ml-3">
             {suggestedActions.slice(0, 2).map((action, i) => (
-              <span key={i} className="hidden md:inline text-xs text-neutral-600 bg-neutral-800 px-2 py-1 rounded">
+              <span key={i} className="hidden md:inline text-xs text-neutral-600 bg-stone-800 px-2 py-1 rounded">
                 {action}
               </span>
             ))}
@@ -73,7 +73,7 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-neutral-950 flex flex-col items-center justify-center p-8">
+    <div className="min-h-screen bg-stone-950 flex flex-col items-center justify-center p-8">
       <div className="w-full max-w-2xl">
         <h1 className="text-3xl font-semibold text-neutral-100 mb-1 text-center tracking-tight">
           MarkOne
@@ -84,7 +84,7 @@ export default function Home() {
 
         <div className="relative">
           <textarea
-            className="w-full bg-neutral-900 border border-neutral-700 rounded-xl text-neutral-100 text-base p-4 pr-20 resize-none outline-none placeholder-neutral-600 focus:border-neutral-500 transition-colors leading-relaxed"
+            className="w-full bg-stone-900 border border-neutral-700 rounded-xl text-neutral-100 text-base p-4 pr-20 resize-none outline-none placeholder-neutral-600 focus:border-neutral-500 transition-colors leading-relaxed"
             placeholder="z.B. Ich will Analysis lernen mit der 3blue1brown Vorlesung und meinem Skript-PDF..."
             rows={4}
             value={intent}
@@ -124,7 +124,7 @@ export default function Home() {
             <button
               key={example}
               onClick={() => setIntent(example)}
-              className="text-xs text-neutral-600 hover:text-neutral-400 bg-neutral-900 hover:bg-neutral-800 px-3 py-1.5 rounded-full border border-neutral-800 hover:border-neutral-700 transition-all"
+              className="text-xs text-neutral-600 hover:text-neutral-400 bg-stone-900 hover:bg-stone-800 px-3 py-1.5 rounded-full border border-neutral-800 hover:border-neutral-700 transition-all"
             >
               {example}
             </button>

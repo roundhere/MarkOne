@@ -1,10 +1,12 @@
 'use client'
 
-import { useState, useEffect } from 'react'
-import { useEditor, StarterKit, Bold, Italic, BulletList, Heading } from '@tiptap/react'
-import { EditorContent } from '@tiptap/react'
+import { useState } from 'react'
+import { useEditor, EditorContent } from '@tiptap/react'
+import StarterKit from '@tiptap/starter-kit'
 
-export default function NotesPanel({ title }: { title: string }) {
+type DragProps = { draggable: true; onDragStart: () => void; onDragEnd: () => void }
+
+export default function NotesPanel({ title, dragProps }: { title: string; dragProps?: DragProps }) {
   const [content, setContent] = useState('')
 
   const editor = useEditor({
@@ -19,9 +21,6 @@ export default function NotesPanel({ title }: { title: string }) {
           levels: [1, 2]
         }
       }),
-      Bold,
-      Italic,
-      BulletList,
     ],
     content: content,
     onUpdate: ({ editor }) => {
@@ -29,15 +28,9 @@ export default function NotesPanel({ title }: { title: string }) {
     }
   })
 
-  useEffect(() => {
-    if (editor) {
-      editor.commands.setContent(content)
-    }
-  }, [content, editor])
-
   return (
     <div className="flex flex-col h-full">
-      <div className="px-3 py-2 border-b border-neutral-700 text-xs font-medium text-neutral-400 uppercase tracking-wider shrink-0">
+      <div {...(dragProps ?? {})} className="px-3 py-2 border-b border-neutral-700 text-xs font-medium text-neutral-400 uppercase tracking-wider shrink-0 cursor-grab active:cursor-grabbing">
         {title}
       </div>
       <div className="flex flex-col flex-1">
@@ -80,7 +73,6 @@ export default function NotesPanel({ title }: { title: string }) {
         </div>
         <EditorContent
           className="flex-1 bg-transparent text-neutral-200 text-sm p-3 resize-none outline-none placeholder-neutral-600 font-mono"
-          placeholder="Notizen eingeben..."
           editor={editor}
         />
       </div>

@@ -1,4 +1,4 @@
-﻿export type PanelType = 'video' | 'pdf' | 'notes' | 'calculator' | 'web' | 'chat' | 'transcript'
+﻿export type PanelType = 'video' | 'pdf' | 'notes' | 'calculator' | 'transcript'
 
 export type TemplateName =
   | 'single_focus'

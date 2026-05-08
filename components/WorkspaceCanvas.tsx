@@ -1,6 +1,6 @@
 'use client'
 import { useState, useRef } from 'react'
-import Panel, { Group, Separator } from 'react-resizable-panels'
+import { Panel, Group, Separator } from 'react-resizable-panels'
 import { ResolvedPanel, TemplateName } from '@/lib/types'
 import NotesPanel from './panels/NotesPanel'
 import VideoPanel from './panels/VideoPanel'
@@ -12,29 +12,31 @@ interface Props {
   template: TemplateName
 }
 
-function PanelContent({ panel }: { panel: ResolvedPanel }) {
+type DragProps = { draggable: true; onDragStart: () => void; onDragEnd: () => void }
+
+function PanelContent({ panel, dragProps }: { panel: ResolvedPanel; dragProps: DragProps }) {
   switch (panel.type) {
     case 'notes':
     case 'transcript':
-      return <NotesPanel title={panel.title} />
+      return <NotesPanel title={panel.title} dragProps={dragProps} />
     case 'video':
-      return <VideoPanel title={panel.title} url={panel.config?.url} />
+      return <VideoPanel title={panel.title} url={panel.config?.url} dragProps={dragProps} />
     case 'calculator':
-      return <CalculatorPanel title={panel.title} />
+      return <CalculatorPanel title={panel.title} dragProps={dragProps} />
     default:
-      return <PDFPanel title={panel.title} url={panel.config?.url} />
+      return <PDFPanel title={panel.title} url={panel.config?.url} dragProps={dragProps} />
   }
 }
 
 function HHandle() {
   return (
-    <Separator className="w-1.5 shrink-0 bg-neutral-700 hover:bg-blue-500/70 active:bg-blue-500 transition-colors cursor-col-resize" />
+    <Separator className="w-1.5 shrink-0 bg-stone-700 hover:bg-blue-500/70 active:bg-blue-500 transition-colors cursor-col-resize" />
   )
 }
 
 function VHandle() {
   return (
-    <Separator className="h-1.5 shrink-0 bg-neutral-700 hover:bg-blue-500/70 active:bg-blue-500 transition-colors cursor-row-resize" />
+    <Separator className="h-1.5 shrink-0 bg-stone-700 hover:bg-blue-500/70 active:bg-blue-500 transition-colors cursor-row-resize" />
   )
 }
 
@@ -61,7 +63,7 @@ export default function WorkspaceCanvas({ panels: initialPanels, template }: Pro
 
     if (!content) {
       return (
-        <div className="h-full flex items-center justify-center bg-neutral-800/40 rounded-lg border border-dashed border-neutral-700 text-neutral-700 text-xs">
+        <div className="h-full flex items-center justify-center bg-stone-800/40 rounded-lg border border-dashed border-neutral-700 text-neutral-700 text-xs">
           leer
         </div>
       )
@@ -69,7 +71,7 @@ export default function WorkspaceCanvas({ panels: initialPanels, template }: Pro
 
     return (
       <div
-        className={`flex flex-col h-full rounded-lg overflow-hidden bg-neutral-800 border transition-colors ${
+        className={`flex flex-col h-full rounded-lg overflow-hidden bg-stone-800 border transition-colors ${
           isTarget ? 'border-blue-500 bg-blue-950/20' : 'border-neutral-700'
         }`}
         onDragOver={(e) => { e.preventDefault(); setDropTarget(name) }}
@@ -82,14 +84,11 @@ export default function WorkspaceCanvas({ panels: initialPanels, template }: Pro
           setDropTarget(null)
         }}
       >
-        <div
-          draggable
-          onDragStart={() => { dragSlot.current = name }}
-          onDragEnd={() => { dragSlot.current = null; setDropTarget(null) }}
-          className="h-3 shrink-0 cursor-grab active:cursor-grabbing bg-neutral-700/30 hover:bg-blue-500/40 transition-colors"
-          title="Panel verschieben"
-        />
-        <PanelContent panel={content} />
+        <PanelContent panel={content} dragProps={{
+          draggable: true,
+          onDragStart: () => { dragSlot.current = name },
+          onDragEnd: () => { dragSlot.current = null; setDropTarget(null) },
+        }} />
       </div>
     )
   }
@@ -189,7 +188,7 @@ export default function WorkspaceCanvas({ panels: initialPanels, template }: Pro
   })()
 
   return (
-    <div className="w-full h-full p-1 bg-neutral-900">
+    <div className="w-full h-full p-1 bg-stone-900">
       {layout}
     </div>
   )

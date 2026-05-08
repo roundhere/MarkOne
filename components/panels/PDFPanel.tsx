@@ -1,7 +1,9 @@
 'use client'
 import { useState, useRef } from 'react'
 
-export default function PDFPanel({ title, url }: { title: string; url?: string }) {
+type DragProps = { draggable: true; onDragStart: () => void; onDragEnd: () => void }
+
+export default function PDFPanel({ title, url, dragProps }: { title: string; url?: string; dragProps?: DragProps }) {
   const [activeUrl, setActiveUrl] = useState(url ?? '')
   const [inputUrl, setInputUrl] = useState(url ?? '')
   const fileRef = useRef<HTMLInputElement>(null)
@@ -15,7 +17,7 @@ export default function PDFPanel({ title, url }: { title: string; url?: string }
 
   return (
     <div className="flex flex-col h-full">
-      <div className="px-3 py-2 border-b border-neutral-700 text-xs font-medium text-neutral-400 uppercase tracking-wider shrink-0 flex items-center gap-2">
+      <div {...(dragProps ?? {})} className="px-3 py-2 border-b border-neutral-700 text-xs font-medium text-neutral-400 uppercase tracking-wider shrink-0 flex items-center gap-2 cursor-grab active:cursor-grabbing">
         <span className="truncate">{title}</span>
         {activeUrl && (
           <button
@@ -36,7 +38,7 @@ export default function PDFPanel({ title, url }: { title: string; url?: string }
               <div className="font-medium text-neutral-500 mb-4 text-sm">{title}</div>
               <button
                 onClick={() => fileRef.current?.click()}
-                className="w-full bg-neutral-900 border border-dashed border-neutral-700 hover:border-neutral-500 rounded-lg px-4 py-3 text-xs text-neutral-500 hover:text-neutral-300 transition-all mb-3"
+                className="w-full bg-stone-900 border border-dashed border-neutral-700 hover:border-neutral-500 rounded-lg px-4 py-3 text-xs text-neutral-500 hover:text-neutral-300 transition-all mb-3"
               >
                 PDF-Datei auswaehlen
               </button>
@@ -55,7 +57,7 @@ export default function PDFPanel({ title, url }: { title: string; url?: string }
                   onChange={(e) => setInputUrl(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && setActiveUrl(inputUrl.trim())}
                   placeholder="https://... (PDF-URL)"
-                  className="flex-1 bg-neutral-900 border border-neutral-700 rounded-lg px-3 py-1.5 text-xs text-neutral-300 placeholder-neutral-600 outline-none focus:border-neutral-500 transition-colors"
+                  className="flex-1 bg-stone-900 border border-neutral-700 rounded-lg px-3 py-1.5 text-xs text-neutral-300 placeholder-neutral-600 outline-none focus:border-neutral-500 transition-colors"
                 />
                 <button
                   onClick={() => setActiveUrl(inputUrl.trim())}

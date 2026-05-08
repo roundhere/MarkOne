@@ -14,7 +14,9 @@ function extractYouTubeId(url: string): string | null {
   return null
 }
 
-export default function VideoPanel({ title, url }: { title: string; url?: string }) {
+type DragProps = { draggable: true; onDragStart: () => void; onDragEnd: () => void }
+
+export default function VideoPanel({ title, url, dragProps }: { title: string; url?: string; dragProps?: DragProps }) {
   const [inputUrl, setInputUrl] = useState(url ?? '')
   const [activeUrl, setActiveUrl] = useState(url ?? '')
 
@@ -22,7 +24,7 @@ export default function VideoPanel({ title, url }: { title: string; url?: string
 
   return (
     <div className="flex flex-col h-full">
-      <div className="px-3 py-2 border-b border-neutral-700 text-xs font-medium text-neutral-400 uppercase tracking-wider shrink-0 flex items-center justify-between">
+      <div {...(dragProps ?? {})} className="px-3 py-2 border-b border-neutral-700 text-xs font-medium text-neutral-400 uppercase tracking-wider shrink-0 flex items-center justify-between cursor-grab active:cursor-grabbing">
         <span>{title}</span>
         {videoId && (
           <button
@@ -33,7 +35,7 @@ export default function VideoPanel({ title, url }: { title: string; url?: string
           </button>
         )}
       </div>
-      <div className="flex-1 relative bg-black">
+      <div className="flex-1 relative bg-stone-950">
         {videoId ? (
           <iframe
             src={`https://www.youtube.com/embed/${videoId}`}
@@ -53,7 +55,7 @@ export default function VideoPanel({ title, url }: { title: string; url?: string
                   onChange={(e) => setInputUrl(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && setActiveUrl(inputUrl.trim())}
                   placeholder="YouTube-URL einfuegen..."
-                  className="flex-1 bg-neutral-900 border border-neutral-700 rounded-lg px-3 py-1.5 text-xs text-neutral-300 placeholder-neutral-600 outline-none focus:border-neutral-500 transition-colors"
+                  className="flex-1 bg-stone-900 border border-neutral-700 rounded-lg px-3 py-1.5 text-xs text-neutral-300 placeholder-neutral-600 outline-none focus:border-neutral-500 transition-colors"
                 />
                 <button
                   onClick={() => setActiveUrl(inputUrl.trim())}
