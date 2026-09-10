@@ -7,6 +7,8 @@ import VideoPanel from './panels/VideoPanel'
 import PDFPanel from './panels/PDFPanel'
 import CalculatorPanel from './panels/CalculatorPanel'
 
+import ChatPanel from './panels/ChatPanel'
+
 interface Props {
   panels: ResolvedPanel[]
   template: TemplateName
@@ -14,17 +16,19 @@ interface Props {
 
 type DragProps = { draggable: true; onDragStart: () => void; onDragEnd: () => void }
 
-function PanelContent({ panel, dragProps }: { panel: ResolvedPanel; dragProps: DragProps }) {
+function PanelContent({ panel, dragProps, onNotesChange, notesContext }: { panel: ResolvedPanel; dragProps: DragProps; onNotesChange?: (text: string) => void; notesContext?: string }) {
   switch (panel.type) {
     case 'notes':
     case 'transcript':
-      return <NotesPanel title={panel.title} dragProps={dragProps} />
+      return <NotesPanel title={panel.title} dragProps={dragProps} onContentChange={onNotesChange} />
     case 'video':
       return <VideoPanel title={panel.title} url={panel.config?.url} dragProps={dragProps} />
     case 'calculator':
       return <CalculatorPanel title={panel.title} dragProps={dragProps} />
     case 'pdf':
       return <PDFPanel title={panel.title} url={panel.config?.url} dragProps={dragProps} />
+    case 'chat':
+      return <ChatPanel title={panel.title} dragProps={dragProps} notesContext={notesContext} />
     default:
       return <div className="flex h-full items-center justify-center text-stone-600 text-xs">Unbekannter Panel-Typ: {panel.type}</div>
   }
@@ -46,6 +50,7 @@ export default function WorkspaceCanvas({ panels: initialPanels, template }: Pro
   const [slotContent, setSlotContent] = useState<Record<string, ResolvedPanel>>(
     () => Object.fromEntries(initialPanels.map(p => [p.slot, p]))
   )
+  const [notesContent, setNotesContent] = useState('')
   const dragSlot = useRef<string | null>(null)
   const [dropTarget, setDropTarget] = useState<string | null>(null)
 
@@ -86,11 +91,16 @@ export default function WorkspaceCanvas({ panels: initialPanels, template }: Pro
           setDropTarget(null)
         }}
       >
-        <PanelContent panel={content} dragProps={{
-          draggable: true,
-          onDragStart: () => { dragSlot.current = name },
-          onDragEnd: () => { dragSlot.current = null; setDropTarget(null) },
-        }} />
+        <PanelContent
+          panel={content}
+          dragProps={{
+            draggable: true,
+            onDragStart: () => { dragSlot.current = name },
+            onDragEnd: () => { dragSlot.current = null; setDropTarget(null) },
+          }}
+          onNotesChange={setNotesContent}
+          notesContext={notesContent}
+        />
       </div>
     )
   }

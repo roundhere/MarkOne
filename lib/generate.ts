@@ -65,7 +65,7 @@ const SCHEMA = {
           },
           type: {
             type: 'string',
-            enum: ['video', 'pdf', 'notes', 'calculator', 'transcript'],
+            enum: ['video', 'pdf', 'notes', 'calculator', 'transcript', 'chat'],
           },
           title: { type: 'string' },
           config: {
@@ -100,7 +100,7 @@ export async function generateWorkspace(intent: string): Promise<GeneratedWorksp
       format: SCHEMA,
       options: { temperature: 0.3 },
     }),
-    signal: AbortSignal.timeout(120_000),
+    signal: AbortSignal.timeout(300_000),
   })
 
   if (!response.ok) {

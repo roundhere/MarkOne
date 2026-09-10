@@ -20,7 +20,12 @@ export async function POST(req: NextRequest) {
     const resolved = resolveLayout(workspace)
     return NextResponse.json({ workspace, resolved })
   } catch (err) {
-    const message = err instanceof Error ? err.message : 'Generierung fehlgeschlagen'
+    let message = 'Generierung fehlgeschlagen, bitte nochmal versuchen.'
+    if (err instanceof Error && (err.message.includes('fetch failed') || err.message.includes('ECONNREFUSED'))) {
+      message = "KI nicht erreichbar — läuft Ollama?"
+    } else if (err instanceof Error) {
+      message = err.message
+    }
     return NextResponse.json({ error: message }, { status: 500 })
   }
 }

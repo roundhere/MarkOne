@@ -120,8 +120,14 @@ export default function Home() {
         )}
 
         {error && (
-          <div className="mt-4 text-sm text-red-400 bg-red-950/50 border border-red-900/50 rounded-lg px-4 py-3">
-            {error}
+          <div className="mt-4 text-sm text-red-400 bg-red-950/50 border border-red-900/50 rounded-lg px-4 py-3 flex items-center justify-between">
+            <span>{error}</span>
+            <button
+              onClick={generate}
+              className="text-xs text-neutral-100 bg-red-600 hover:bg-red-700 px-2 py-1 rounded ml-4 transition-colors"
+            >
+              Wiederholen
+            </button>
           </div>
         )}
 

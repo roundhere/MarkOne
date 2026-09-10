@@ -1,0 +1,19 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: markone-ingress
+  namespace: default
+  annotations:
+    # K3s nutzt Traefik als Standard Ingress
+    traefik.ingress.kubernetes.io/router.entrypoints: web
+spec:
+  rules:
+    - http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: markone-service
+                port:
+                  number: 80

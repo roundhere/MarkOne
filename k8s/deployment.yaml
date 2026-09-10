@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  # Name des Deployments in Kubernetes
+  name: markone
+  namespace: default
+spec:
+  # Eine Instanz der App läuft
+  replicas: 1
+  selector:
+    matchLabels:
+      app: markone
+  template:
+    metadata:
+      labels:
+        app: markone
+    spec:
+      # Zugangsdaten für GHCR (privates Image)
+      imagePullSecrets:
+        - name: ghcr-secret
+      containers:
+        - name: markone
+          # Dein Image von GHCR
+          image: ghcr.io/roundhere/markone:latest
+          ports:
+            - containerPort: 3000
+          env:
+            - name: NODE_ENV
+              value: "production"
+            - name: PORT
+              value: "3000"
+          resources:
+            requests:
+              # Minimum Ressourcen
+              memory: "128Mi"
+              cpu: "100m"
+            limits:
+              # Maximum Ressourcen
+              memory: "512Mi"
+              cpu: "500m"

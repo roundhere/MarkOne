@@ -1,0 +1,19 @@
+# Dependencies - Docker installiert sie selbst
+node_modules
+
+# Build Output - Docker baut selbst
+.next
+
+# Git History nicht nötig
+.git
+
+# Environment Variablen nicht ins Image!
+.env
+.env.local
+.env.production
+
+# Logs
+*.log
+
+# OS Dateien
+.DS_Store

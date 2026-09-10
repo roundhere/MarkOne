@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Service
+metadata:
+  # Name des Services
+  name: markone-service
+  namespace: default
+spec:
+  selector:
+    # Verbindet sich mit Pods die app: markone haben
+    app: markone
+  ports:
+    - protocol: TCP
+      # Port von außen erreichbar
+      port: 80
+      # Port im Container
+      targetPort: 3000
+  # NodePort = direkt über ThunderJet IP erreichbar
+  type: NodePort
