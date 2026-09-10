@@ -1,1 +1,16 @@
-.aider*
+# Dependencies
+node_modules/
+
+# Build Output
+.next/
+
+# Environment Variablen
+.env
+.env.local
+.env.production
+
+# OS Dateien
+.DS_Store
+
+# Logs
+*.log
