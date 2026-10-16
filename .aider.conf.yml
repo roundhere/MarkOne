@@ -1,0 +1,10 @@
+model: ollama_chat/devstral-aider:latest
+edit-format: udiff
+auto-commits: false
+stream: true
+map-tokens: 2048
+show-model-warnings: false
+
+read:
+  - .ai/tasks.md
+  - .ai/context.md
