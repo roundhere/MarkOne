@@ -1,7 +1,7 @@
 # MarkOne - Memory Snapshot
 
 Snapshot der persistenten Memory-Eintraege fuer Claude, Stand 2026-05-04.
-Originale unter: `~\.claude\projects\e--AICoding\memory\`
+Originale im lokalen Claude-Code-Memory-Verzeichnis des Projekts.
 
 Diese Datei dient als menschenlesbare Kopie der Memory, damit der Stand auch ausserhalb von Claude einsehbar/diff-bar ist.
 

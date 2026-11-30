@@ -1,126 +1,117 @@
-# CLAUDE.md — Projekt KI-Kontext
+# CLAUDE.md — MarkOne
 
-> Diese Datei wird von allen 3 AI-Ebenen gelesen.
-> Claude Code (Ebene 1) aktualisiert sie laufend.
+> Projekt-Gedächtnis für alle AI-Ebenen (Claude Code als Architekt/Reviewer, lokale Modelle via Aider als Umsetzer).
+> Claude Code hält diese Datei aktuell.
 
 ---
 
-## Aktive Projekte
+## Projekt
 
-### MarkOne
-**Beschreibung:** Generativer Lern-Workspace. Nutzer beschreibt in natürlicher Sprache was er lernen will → AI generiert einen Multi-Panel-Workspace (Video, PDF, Notizen, Taschenrechner). Layout ist template-basiert, AI lokal via Ollama + Tailscale.
-**Status:** In Entwicklung — Magic-Moment-Loop (Intent → UI) ist gebaut, Panels sind Platzhalter, nächste Phase ist funktionale Panel-Inhalte.
+**MarkOne** ist ein generativer Lern-Workspace. Der Nutzer beschreibt in natürlicher Sprache, was er lernen will. Die AI wählt ein Layout-Template und belegt es mit Panels (Video, PDF, Notizen, Taschenrechner, Chat). Die AI läuft lokal über Ollama.
 
-### SynthOne
-**Beschreibung:** Raspberry Pi Arcade-Synthesizer. USB Arcade Encoder → 6 Buttons + Joystick. 3 Modi: Chord (HiChord-inspiriert), Generative (RND-inspiriert), Combined. Python + pygame + pyo.
-**Status:** Phase 1 abgeschlossen (config.py, Ordnerstruktur, requirements.txt). Nächste Phase: input_handler.py.
-**Deployment:** `ssh pi@<raspberry-pi>` → `~/arcade-synth/`. RetroPie Ports-Integration geplant.
+**Status:** Funktionsfähiger PoC. Der Magic-Moment-Loop (Intent → Workspace) und alle 5 Panel-Typen funktionieren, CI/CD auf K3s steht.
 
 ---
 
 ## Tech Stack
 
 - **Sprache:** TypeScript
-- **Framework:** Next.js 14 (App Router)
-- **UI:** React + Tailwind CSS
-- **Panel-Komponenten:** Tiptap (Notizen), PDF.js (PDF), YouTube iframe API (Video)
-- **AI-Backend:** Ollama mit `gemma3:12b`, läuft auf lokalem PC (RTX 5060 Ti 16GB)
-- **Netzwerk:** Tailscale-Mesh — iPad/Browser spricht von überall mit Heim-PC
-- **Plattform-Roadmap:** Web PoC → Capacitor (iPad) → Hybrid mit nativem SwiftUI/PencilKit nur für Notiz-Canvas
+- **Framework:** Next.js 14 (App Router), `output: 'standalone'`
+- **UI:** React + Tailwind CSS (Farbschema: stone)
+- **Layout:** react-resizable-panels (Resize + Drag-and-Drop-Slot-Tausch)
+- **Panels:** Tiptap (Notizen), browser-nativer iframe-Renderer (PDF), YouTube-iframe (Video), Ollama-Streaming (Chat)
+- **AI-Backend:** Ollama mit `gemma3:12b` auf lokalem PC (RTX 5060 Ti 16GB), konfigurierbar über `OLLAMA_BASE_URL` / `OLLAMA_MODEL`
+- **Netzwerk:** Tailscale-Mesh, Browser/iPad erreicht den Heim-PC von überall
+- **Deployment:** Docker (Multi-Stage) → GHCR → K3s-Homeserver via GitHub Actions + Tailscale + SSH
+- **Entwicklung:** Claude Code (Plan/Check) + Aider mit `devstral:24b` (Act)
+- **Plattform-Roadmap:** Web PoC → Capacitor (iPad) → Hybrid mit nativem SwiftUI/PencilKit nur für das Notiz-Canvas
 
 ---
 
 ## Projektstruktur
 
 ```
-e:\AICoding\
-├── MarkOne\                   ← Next.js App (Hauptprojekt)
-│   ├── app\
-│   │   ├── page.tsx           ← Startseite: Intent-Input → Generate → Workspace
-│   │   ├── layout.tsx
-│   │   └── api\generate-workspace\route.ts  ← POST /api/generate-workspace
-│   ├── components\
-│   │   ├── WorkspaceCanvas.tsx            ← CSS-Grid 12-Spalten, rendert Panels
-│   │   └── panels\
-│   │       ├── NotesPanel.tsx             ← Tiptap-Editor
-│   │       ├── PDFPanel.tsx               ← PDF.js
-│   │       ├── VideoPanel.tsx             ← YouTube iframe
-│   │       └── CalculatorPanel.tsx
-│   ├── lib\
-│   │   ├── generate.ts        ← Ollama-Aufruf + Prompt + JSON-Schema
-│   │   ├── templates.ts       ← Template-Definitionen, validateWorkspace, resolveLayout
-│   │   └── types.ts           ← TypeScript-Typen (ResolvedPanel, TemplateName, etc.)
-│   ├── .ai\                    ← AI-Kontext & Tasks für MarkOne
-│   │   ├── tasks.md
-│   │   ├── context.md
-│   │   ├── questions.md
-│   │   └── prompts.md
-│   └── Concept\               ← Konzeptdokumente (PROJECT_SUMMARY.md, etc.)
-├── markone-poc-test\           ← PoC-Tests (PowerShell), validiert, nicht mehr aktiv bearbeiten
-├── SynthOne\                   ← Raspberry Pi Arcade-Synthesizer
-│   ├── config.py               ← Alle Konstanten (Skalen, Buttons, Timing)
-│   ├── main.py                 ← Main Loop (Phase 12)
-│   ├── input_handler.py        ← Joystick + Button-Handling (Phase 2)
-│   ├── mode_manager.py         ← Modi A/B/C (Phase 10)
-│   ├── audio\                  ← Synth-Engines, Chord-Logik, Looper, Sequencer
-│   ├── visuals\                ← pygame-Visualisierungen (5 Modi)
-│   ├── test_input.py           ← Pi-Test: Button-Indizes bestätigen
-│   └── ARCADE_SYNTH_TODO.md    ← Vollständige Phasen-Dokumentation
-└── CLAUDE.md                   ← Diese Datei
+MarkOne/
+├── app/
+│   ├── page.tsx                          ← Intent-Input → Loading → Workspace
+│   ├── layout.tsx
+│   └── api/
+│       ├── generate-workspace/route.ts   ← POST: Intent → Ollama → Validierung → Layout
+│       └── chat/route.ts                 ← POST: Streaming-Chat mit Ollama
+├── components/
+│   ├── WorkspaceCanvas.tsx               ← Rendert die 6 Templates, Drag-and-Drop, Notizen-Kontext für Chat
+│   └── panels/                           ← NotesPanel, VideoPanel, PDFPanel, CalculatorPanel, ChatPanel
+├── lib/
+│   ├── generate.ts                       ← Prompt + JSON-Schema + Ollama-Aufruf
+│   ├── templates.ts                      ← Template-Definitionen, validateWorkspace, resolveLayout
+│   └── types.ts                          ← Zentrale Typen
+├── .ai/                                  ← Koordination zwischen den AI-Ebenen
+│   ├── tasks.md                          ← Task-Queue
+│   ├── context.md                        ← Übergabe, Erkenntnisse, bekannte Bugs
+│   ├── questions.md                      ← Rückfragen der lokalen AI
+│   ├── prompts.md                        ← Prompt-Vorlagen pro Ebene
+│   ├── agent-rules.md                    ← Regeln für lokale Modelle
+│   └── docs/                             ← Konzept, Modell-Auswertung, Dev-Notes, Cheat Sheets
+├── .archive/markone-poc-test/            ← PoC-Tests (PowerShell), abgeschlossen, nicht mehr bearbeiten
+├── k8s/                                  ← Deployment, Service, Ingress
+├── .github/workflows/deploy.yml          ← CI/CD
+├── Dockerfile
+└── CICDKube.md                           ← Setup-Anleitung CI/CD + K3s
 ```
 
 ---
 
-## Architektur Entscheidungen
+## Architektur-Entscheidungen
 
 | Entscheidung | Begründung | Datum |
 |---|---|---|
 | **Template-basiertes Layout** statt freier x/y-Koordinaten | Freie Koordinaten führten zu Panel-Overlaps und Panel-Spam bei 5+ Panels. Templates sind deterministisch → immer designed aussehend, Validation trivial. | 2026-05-04 |
 | **6 fest definierte Templates** (`single_focus`, `dual_focus`, `triple_parallel`, `focus_with_tools`, `video_study`, `writing`) | Decken 95% der Lern-Use-Cases ab. Neue Use Cases brauchen nur ein neues Template, kein Architektur-Change. | 2026-05-04 |
 | **Lokale AI** (Ollama + gemma3:12b) statt Cloud-API | Keine API-Kosten, Privacy, passt zum "indie local-first"-Pitch. Tailscale löst das Heim-WLAN-Limit. | 2026-05-04 |
-| **`AIProvider`-Abstraktion** in `lib/generate.ts` | Ermöglicht späteren Wechsel zu Apple Foundation Models oder Cloud ohne Refactor. | 2026-05-04 |
-| **Web PoC → Capacitor → Hybrid** statt direkt nativ | Pencil-Latenz ist nur für das Notiz-Canvas kritisch. Alles andere (Layout, Video, PDF, AI-Chat) ist im WebView genauso gut. 5-10x niedrigerer Aufwand für PoC. | 2026-05-04 |
+| **Web PoC → Capacitor → Hybrid** statt direkt nativ | Pencil-Latenz ist nur für das Notiz-Canvas kritisch. Alles andere ist im WebView genauso gut. 5-10x niedrigerer Aufwand für PoC. | 2026-05-04 |
+| **PDF über browser-nativen iframe** statt PDF.js-Canvas | Reicht für den PoC, keine Zusatz-Dependency. Seitennavigation übernimmt der Browser. | 2026-05-05 |
+| **`devstral:24b` als ausführendes lokales Modell** statt qwen2.5-coder 32b/14b | Einziges getestetes Modell, das Multi-File-Tasks zuverlässig im Diff-Format abschließt. Siehe `.ai/docs/MODEL_EVALUATION.md`. | 2026-05-09 |
+| **Chat statt `web`-Panel** | `web` und `chat` wurden in Task 7 entfernt (silent fallback auf PDF). `chat` kam in Task 13 als echtes ChatPanel zurück, `web` bleibt draußen. | 2026-05-09 |
+| **K3s-Homeserver statt Cloud-Hosting** | Gleiche local-first-Logik wie bei der AI. Deployment über Tailscale, keine öffentlich offenen Ports. | 2026-09-11 |
 
 ---
 
 ## Konventionen & Regeln
 
-- **Coding Style:** ESLint (`.eslintrc.json` vorhanden), Tailwind für alle Styles
+- **Coding Style:** ESLint, Tailwind für alle Styles, Farbschema stone
 - **Naming:** camelCase für Variablen/Funktionen, PascalCase für Komponenten, kebab-case für Dateinamen in `app/`
-- **Sprache:** Typen konsequent in `lib/types.ts` zentralisieren, keine `any`-Typen
-- **Templates sind load-bearing** — niemals zurück zu freier Positionierung
-- **Local-first AI ist Teil des Pitches** — `AIProvider`-Abstraktion beibehalten, nicht direkt auf Ollama koppeln
-- **Priorität:** Magic Moment (Intent → Workspace) vor allem anderen. Kein Feature-Creep vor dem funktionalen Loop.
+- **Typen** konsequent in `lib/types.ts` zentralisieren, keine `any`-Typen
+- **Templates sind load-bearing.** Niemals zurück zu freier Positionierung.
+- **Local-first AI ist Teil des Pitches.** Ollama nicht weiter verstreuen. Ziel ist eine `AIProvider`-Abstraktion (noch nicht umgesetzt, `generate.ts` und `chat/route.ts` rufen Ollama aktuell direkt auf).
+- **Priorität:** Magic Moment (Intent → Workspace) vor allem anderen. Kein Feature-Creep.
+- **Commits:** nur nach Review, keine Auto-Commits durch lokale Modelle (`auto-commits: false` in `.aider.conf.yml`)
+- **Keine privaten Daten ins Repo** (öffentlich sichtbar): keine `.env*`, keine Chat-Verläufe, keine Hostnamen/IPs/Usernamen
 
 ---
 
 ## Aktueller Stand
 
-**Zuletzt bearbeitet:** 2026-05-07
+**Zuletzt bearbeitet:** 2026-11-30
 
-**Was bereits funktioniert:**
-- Intent-Eingabe UI (page.tsx) vollständig
-- `/api/generate-workspace` Route mit Validation + Layout-Resolution
-- `WorkspaceCanvas` rendert Panels mit Drag-and-Drop (Slot-Tausch)
-- VideoPanel: YouTube-URL-Input, ID-Extraktion (3 Formate), iframe-Embed, ×-Button
-- PDFPanel: Datei-Upload (createObjectURL) + URL-Input, browser-nativer iframe-Renderer
-- NotesPanel: Tiptap-Editor, Toolbar (B/I/•/H1/H2)
-- CalculatorPanel: funktionaler Taschenrechner
-- PoC-Generator mit gemma3:12b validiert (4/4 Tests, 4-8s, keine Halluzinationen)
+**Was funktioniert:**
+- Intent-Eingabe mit Vollbild-Loading-State und nutzerfreundlichen Fehlermeldungen inkl. Retry
+- `/api/generate-workspace`: Ollama Structured Output (JSON-Schema) → `validateWorkspace` → `resolveLayout`
+- `WorkspaceCanvas`: alle 6 Templates, Resize-Handles, Drag-and-Drop-Slot-Tausch über die Panel-Header
+- VideoPanel, PDFPanel, NotesPanel, CalculatorPanel, ChatPanel (Streaming, Notizen als Kontext)
+- CI/CD: Push auf `main` → Image auf GHCR → Rollout auf K3s
+- `tsc --noEmit` fehlerfrei
 
-**Offene Tasks (siehe `MarkOne/.ai/tasks.md`):**
-- Task 6: Drag-Strip entfernen, DragProps auf Panel-Header-Divs
-- Task 7: Panel-Typen `web`/`chat` klären (Option A: entfernen / Option B: ChatPanel bauen)
-- Task 8: neutral→stone Farbschema (warmes Braun)
-
-**Nächste Priorität:** Task 6 → Task 8, dann Task 7-Entscheidung.
+**Offen (siehe `.ai/tasks.md`):**
+- Task 14: `AIProvider`-Abstraktion
+- Task 15: `OLLAMA_BASE_URL` im K3s-Deployment
+- Task 16: Kleine Bugs (Loading-Spinner ohne sichtbare Drehung, raw `err.message` in der Fehlermeldung)
 
 ---
 
-## Für Lokale AI (Ebene 2 & 3)
+## Für lokale AI (Ebene 2 & 3)
 
-- Lies immer zuerst `MarkOne/.ai/tasks.md` und `MarkOne/.ai/context.md`
+- Lies immer zuerst `.ai/tasks.md`, `.ai/context.md` und `.ai/agent-rules.md`
 - Halte dich an die Konventionen oben
-- **Wichtig:** Templates NICHT anfassen — die Slot-Definitionen in `lib/templates.ts` sind validiert und load-bearing
-- Schreib Unklarheiten in `MarkOne/.ai/questions.md`
-- Nach Task-Abschluss: `MarkOne/.ai/tasks.md` aktualisieren und Ergebnis in `MarkOne/.ai/context.md` eintragen
+- **Templates NICHT anfassen.** Die Slot-Definitionen in `lib/templates.ts` sind validiert und load-bearing.
+- Schreib Unklarheiten in `.ai/questions.md`, statt zu raten
+- Nach Task-Abschluss: `.ai/tasks.md` aktualisieren und das Ergebnis in `.ai/context.md` eintragen

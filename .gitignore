@@ -18,3 +18,4 @@ node_modules/
 # Aider (lokale AI-Sessions, Caches)
 .aider*
 !.aider.conf.yml
+*.tsbuildinfo
