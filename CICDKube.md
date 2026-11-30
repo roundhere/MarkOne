@@ -238,7 +238,7 @@ chmod 600 ~/.ssh/authorized_keys
 |---|---|
 | `GHCR_TOKEN` | GitHub Personal Access Token |
 | `THUNDERJET_SSH_ACTION_KEY` | SSH Private Key |
-| `THUNDERJET_ACTION_USER` | WSL Username (adil) |
+| `THUNDERJET_ACTION_USER` | SSH-User auf dem K3s-Host |
 | `THUNDERJET_TS_IP` | Tailscale IP von ThunderJet |
 | `TS_AUTH_KEY` | Tailscale Auth Key |
 

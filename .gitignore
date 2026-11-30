@@ -14,3 +14,7 @@ node_modules/
 
 # Logs
 *.log
+
+# Aider (lokale AI-Sessions, Caches)
+.aider*
+!.aider.conf.yml
