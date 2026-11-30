@@ -79,7 +79,7 @@ Die Idee: Ein starkes Cloud-Modell übernimmt die Arbeit, die Urteilsvermögen b
 
 ```mermaid
 flowchart TD
-    D([Ich: Ziel & Entscheidungen]) --> P
+    D([Entwickler: Ziel & Entscheidungen]) --> P
     P["<b>Plan</b> — Claude Code<br/>Architektur, Analyse,<br/>Tasks schneiden"] -->|schreibt| T[(".ai/tasks.md")]
     T --> A["<b>Act</b> — Aider + devstral:24b<br/>lokal, Ollama<br/>ein Task, max. 3–4 Dateien"]
     A -->|Diff| K["<b>Check</b> — Claude Code<br/>Review, Typecheck, Test"]
