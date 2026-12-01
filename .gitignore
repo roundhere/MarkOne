@@ -1,21 +1,35 @@
-# Dependencies
+# ── Dependencies & Build ───────────────────────────────
 node_modules/
-
-# Build Output
 .next/
+*.tsbuildinfo
 
-# Environment Variablen
+# ── Secrets & Zugangsdaten ─────────────────────────────
 .env
-.env.local
-.env.production
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+auth.json
+credentials*.json
+secrets*
 
-# OS Dateien
-.DS_Store
-
-# Logs
-*.log
-
-# Aider (lokale AI-Sessions, Caches)
+# ── Persönliche Dateien & KI-Verläufe ──────────────────
 .aider*
 !.aider.conf.yml
-*.tsbuildinfo
+.claude/settings.local.json
+*.history
+*_history
+*.bak
+*.bak.*
+*.bak-*
+*.corrupt*
+
+# ── Laufzeit, Logs, OS ─────────────────────────────────
+*.log
+*.db
+*.db-*
+.DS_Store
+Thumbs.db
+
