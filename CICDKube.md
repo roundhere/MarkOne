@@ -257,6 +257,18 @@ PermitRootLogin no
 
 Der K3s-Host ist mit eigener Tailscale-IP im Tailnet, unabhängig von Windows und der wechselnden WSL-IP.
 
+Der Deploy-Key kann nur deployen, sonst nichts. Eintrag in `~/.ssh/authorized_keys`:
+
+```
+from="100.64.0.0/10,127.0.0.1",restrict,command="/usr/local/bin/markone-deploy" ssh-ed25519 AAAA… github-actions
+```
+
+- `restrict`: keine Shell, kein Port-Forwarding, kein Agent-Forwarding
+- `command=`: jede Verbindung führt nur `/usr/local/bin/markone-deploy` aus. Das Skript akzeptiert ausschließlich einen 40-stelligen Commit-Hash und führt damit `kubectl set image` und `kubectl rollout status` aus
+- `from=`: nur aus dem Tailscale-Netz
+
+Selbst mit dem privaten Schlüssel lässt sich also nur ein bereits gebautes Image aus GHCR ausrollen.
+
 ### GitHub Secrets
 
 | Name | Beschreibung |
@@ -272,6 +284,8 @@ Der K3s-Host ist mit eigener Tailscale-IP im Tailnet, unabhängig von Windows un
 
 - `timeout-minutes` pro Job und `ConnectTimeout=15`: Ein unerreichbarer Host bricht nach Sekunden ab statt nach 18 Minuten
 - `concurrency`: nie zwei Deployments gleichzeitig
+- `permissions: {}` als Standard, jeder Job bekommt nur die nötigen Rechte (Build: `contents: read`, `packages: write`; Deploy: keine)
+- Actions sind auf Commit-Hashes gepinnt statt auf veränderbare Tags
 - Commit-Tag statt nur `latest`: jedes Deployment ist einem Commit zuzuordnen, Rollback mit `kubectl rollout undo deployment/markone`
 
 ---

@@ -6,9 +6,8 @@ on:
       - main
   workflow_dispatch:
 
-permissions:
-  contents: read
-  packages: write
+# Standard: keine Rechte. Jeder Job bekommt nur, was er braucht.
+permissions: {}
 
 # Nie zwei Deployments gleichzeitig
 concurrency:
@@ -18,21 +17,26 @@ concurrency:
 env:
   IMAGE: ghcr.io/roundhere/markone
 
+# Actions sind auf Commit-Hashes gepinnt (Schutz vor nachträglich veränderten Tags),
+# der Kommentar nennt die Version.
 jobs:
   build:
     name: Build & Push Image
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
 
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
 
       - name: Login to GHCR
-        uses: docker/login-action@v3
+        uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
@@ -40,7 +44,7 @@ jobs:
 
       # Zwei Tags: "latest" und der Commit-Hash (nachvollziehbar, Rollback möglich)
       - name: Build and Push Image
-        uses: docker/build-push-action@v5
+        uses: docker/build-push-action@ca052bb54ab0790a636c9b5f226502c73d547a25 # v5
         with:
           context: .
           push: true
@@ -55,15 +59,16 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions: {}
 
     steps:
       - name: Connect to Tailscale
-        uses: tailscale/github-action@v2
+        uses: tailscale/github-action@4e4c49acaa9818630ce0bd7a564372c17e33fb4d # v2
         with:
           authkey: ${{ secrets.TS_AUTH_KEY }}
 
       - name: Load SSH key
-        uses: webfactory/ssh-agent@v0.9.0
+        uses: webfactory/ssh-agent@dc588b651fe13675774614f8e6a936a468676387 # v0.9.0
         with:
           ssh-private-key: ${{ secrets.DEPLOY_SSH_KEY }}
 
@@ -76,11 +81,10 @@ jobs:
           echo "$KNOWN_HOSTS" >> ~/.ssh/known_hosts
           chmod 600 ~/.ssh/known_hosts
 
+      # Der Deploy-Key ist auf dem Server auf ein einziges Kommando beschränkt
+      # (authorized_keys: restrict + command=markone-deploy). Übergeben wird nur
+      # der Commit-Hash, der Server rollt genau dieses Image aus.
       - name: Roll out new image
         env:
           TARGET: ${{ secrets.DEPLOY_SSH_USER }}@${{ secrets.DEPLOY_HOST }}
-        run: |
-          ssh -p 2222 -o ConnectTimeout=15 -o BatchMode=yes "$TARGET" \
-            "export KUBECONFIG=\$HOME/.kube/config \
-             && kubectl set image deployment/markone markone=${IMAGE}:${GITHUB_SHA} \
-             && kubectl rollout status deployment/markone --timeout=180s"
+        run: ssh -p 2222 -o ConnectTimeout=15 -o BatchMode=yes "$TARGET" "$GITHUB_SHA"
