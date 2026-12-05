@@ -91,14 +91,14 @@ MarkOne/
 
 ## Aktueller Stand
 
-**Zuletzt bearbeitet:** 2026-11-30
+**Zuletzt bearbeitet:** 2026-12-05
 
 **Was funktioniert:**
 - Intent-Eingabe mit Vollbild-Loading-State und nutzerfreundlichen Fehlermeldungen inkl. Retry
 - `/api/generate-workspace`: Ollama Structured Output (JSON-Schema) → `validateWorkspace` → `resolveLayout`
 - `WorkspaceCanvas`: alle 6 Templates, Resize-Handles, Drag-and-Drop-Slot-Tausch über die Panel-Header
 - VideoPanel, PDFPanel, NotesPanel, CalculatorPanel, ChatPanel (Streaming, Notizen als Kontext)
-- CI/CD: Push auf `main` → Image auf GHCR → Rollout auf K3s
+- CI/CD: Push auf `main` → Image auf GHCR (Build-Job grün). Deploy auf K3s per manuellem Workflow-Start, Erreichbarkeit des K3s-Hosts noch in Arbeit (siehe `CICDKube.md`)
 - `tsc --noEmit` fehlerfrei
 
 **Offen (siehe `.ai/tasks.md`):**

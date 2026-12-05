@@ -223,80 +223,58 @@ kubectl get services
 
 ## Schritt 5 – GitHub Actions Workflow
 
-### SSH Key generieren (in ThunderJet-K3s)
+Der Workflow ([.github/workflows/deploy.yml](.github/workflows/deploy.yml)) hat zwei Jobs:
+
+| Job | Auslöser | Was passiert |
+|---|---|---|
+| **Build & Push Image** | jeder Push auf `main` | Image bauen (mit Build-Cache), Push nach GHCR als `latest` und `<commit-sha>` |
+| **Deploy to K3s** | manuell (*Actions → CI/CD Pipeline → Run workflow*) | Tailscale-Verbindung, SSH auf den K3s-Host, `kubectl set image` auf den Commit-Tag, warten bis der Rollout fertig ist |
+
+Der Deploy-Job ist vorerst manuell, bis der K3s-Host dauerhaft per Tailscale erreichbar ist (siehe Offene Punkte).
+
+### SSH-Key und Host-Key (auf dem K3s-Host)
 
 ```bash
-ssh-keygen -t ed25519 -C "github-actions" -f ~/.ssh/github_actions -N "" -m PEM
+# Deploy-Key erzeugen und erlauben
+ssh-keygen -t ed25519 -C "github-actions" -f ~/.ssh/github_actions -N ""
 cat ~/.ssh/github_actions.pub >> ~/.ssh/authorized_keys
-chmod 700 ~/.ssh
-chmod 600 ~/.ssh/authorized_keys
+chmod 700 ~/.ssh && chmod 600 ~/.ssh/authorized_keys
+
+# Host-Key für known_hosts ausgeben (Inhalt → Secret DEPLOY_KNOWN_HOSTS)
+ssh-keyscan -p 2222 -t ed25519 <tailscale-ip-des-k3s-hosts>
 ```
+
+Der Host-Key wird fest hinterlegt. So prüft der Runner, dass er wirklich mit dem eigenen Server spricht, statt die Prüfung mit `StrictHostKeyChecking=no` abzuschalten.
+
+### SSH auf dem K3s-Host
+
+Alle WSL-Distributionen teilen sich ein Netzwerk, Port 22 ist von der Entwicklungs-Distro belegt. Der K3s-Host nutzt deshalb Port 2222, nur mit Schlüssel (`/etc/ssh/sshd_config.d/10-markone-deploy.conf`):
+
+```
+Port 2222
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitRootLogin no
+```
+
+Der K3s-Host ist mit eigener Tailscale-IP im Tailnet, unabhängig von Windows und der wechselnden WSL-IP.
 
 ### GitHub Secrets
 
 | Name | Beschreibung |
 |---|---|
-| `GHCR_TOKEN` | GitHub Personal Access Token |
-| `THUNDERJET_SSH_ACTION_KEY` | SSH Private Key |
-| `THUNDERJET_ACTION_USER` | SSH-User auf dem K3s-Host |
-| `THUNDERJET_TS_IP` | Tailscale IP von ThunderJet |
-| `TS_AUTH_KEY` | Tailscale Auth Key |
+| `GHCR_TOKEN` | Personal Access Token mit `write:packages` |
+| `TS_AUTH_KEY` | Tailscale Auth Key (reusable + ephemeral, max. 90 Tage gültig, rechtzeitig erneuern) |
+| `DEPLOY_SSH_KEY` | Privater Deploy-Key (`~/.ssh/github_actions`) |
+| `DEPLOY_SSH_USER` | SSH-User auf dem K3s-Host |
+| `DEPLOY_HOST` | Tailscale-IP des K3s-Hosts |
+| `DEPLOY_KNOWN_HOSTS` | Ausgabe von `ssh-keyscan` |
 
-### .github/workflows/deploy.yml
+### Absicherung im Workflow
 
-```yaml
-name: CI/CD Pipeline
-
-on:
-  push:
-    branches:
-      - main
-
-permissions:
-  contents: read
-  packages: write
-
-jobs:
-  build-and-deploy:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
-
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
-
-      - name: Login to GHCR
-        uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: roundhere
-          password: ${{ secrets.GHCR_TOKEN }}
-
-      - name: Build and Push Image
-        uses: docker/build-push-action@v5
-        with:
-          context: .
-          push: true
-          tags: ghcr.io/roundhere/markone:latest
-
-      - name: Setup Tailscale
-        uses: tailscale/github-action@v2
-        with:
-          authkey: ${{ secrets.TS_AUTH_KEY }}
-
-      - name: Setup SSH Agent
-        uses: webfactory/ssh-agent@v0.9.0
-        with:
-          ssh-private-key: ${{ secrets.THUNDERJET_SSH_ACTION_KEY }}
-
-      - name: Deploy to ThunderJet
-        run: |
-          ssh -o StrictHostKeyChecking=no \
-          ${{ secrets.THUNDERJET_ACTION_USER }}@${{ secrets.THUNDERJET_TS_IP }} \
-          "kubectl rollout restart deployment/markone"
-```
+- `timeout-minutes` pro Job und `ConnectTimeout=15`: Ein unerreichbarer Host bricht nach Sekunden ab statt nach 18 Minuten
+- `concurrency`: nie zwei Deployments gleichzeitig
+- Commit-Tag statt nur `latest`: jedes Deployment ist einem Commit zuzuordnen, Rollback mit `kubectl rollout undo deployment/markone`
 
 ---
 
@@ -326,6 +304,7 @@ kubectl get all
 
 ## Offene Punkte
 
-- SSH Deploy Schritt noch nicht vollständig funktionsfähig
-- Ollama Netzwerk innerhalb Kubernetes konfigurieren
-- Terraform für Cloud Deployment (nächste Phase)
+- K3s-Host dauerhaft per Tailscale + SSH erreichbar machen, danach Deploy-Job wieder automatisch bei Push auslösen
+- Ollama-Endpoint im Deployment konfigurieren (Task 15)
+- Actions auf Node-24-Versionen aktualisieren, Tailscale-Login auf OAuth-Client umstellen
+- Terraform für Cloud Deployment (nächste Phase)
