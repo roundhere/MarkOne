@@ -228,9 +228,7 @@ Der Workflow ([.github/workflows/deploy.yml](.github/workflows/deploy.yml)) hat 
 | Job | Auslöser | Was passiert |
 |---|---|---|
 | **Build & Push Image** | jeder Push auf `main` | Image bauen (mit Build-Cache), Push nach GHCR als `latest` und `<commit-sha>` |
-| **Deploy to K3s** | manuell (*Actions → CI/CD Pipeline → Run workflow*) | Tailscale-Verbindung, SSH auf den K3s-Host, `kubectl set image` auf den Commit-Tag, warten bis der Rollout fertig ist |
-
-Der Deploy-Job ist vorerst manuell, bis der K3s-Host dauerhaft per Tailscale erreichbar ist (siehe Offene Punkte).
+| **Deploy to K3s** | nach erfolgreichem Build, zusätzlich manuell (*Actions → CI/CD Pipeline → Run workflow*) | Tailscale-Verbindung, SSH auf den K3s-Host, `kubectl set image` auf den Commit-Tag, warten bis der Rollout fertig ist |
 
 ### SSH-Key und Host-Key (auf dem K3s-Host)
 
@@ -304,7 +302,6 @@ kubectl get all
 
 ## Offene Punkte
 
-- K3s-Host dauerhaft per Tailscale + SSH erreichbar machen, danach Deploy-Job wieder automatisch bei Push auslösen
 - Ollama-Endpoint im Deployment konfigurieren (Task 15)
 - Actions auf Node-24-Versionen aktualisieren, Tailscale-Login auf OAuth-Client umstellen
 - Terraform für Cloud Deployment (nächste Phase)

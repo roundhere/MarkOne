@@ -98,7 +98,7 @@ MarkOne/
 - `/api/generate-workspace`: Ollama Structured Output (JSON-Schema) → `validateWorkspace` → `resolveLayout`
 - `WorkspaceCanvas`: alle 6 Templates, Resize-Handles, Drag-and-Drop-Slot-Tausch über die Panel-Header
 - VideoPanel, PDFPanel, NotesPanel, CalculatorPanel, ChatPanel (Streaming, Notizen als Kontext)
-- CI/CD: Push auf `main` → Image auf GHCR (Build-Job grün). Deploy auf K3s per manuellem Workflow-Start, Erreichbarkeit des K3s-Hosts noch in Arbeit (siehe `CICDKube.md`)
+- CI/CD: Push auf `main` → Image auf GHCR (Tag = Commit-Hash) → Rollout auf K3s über Tailscale + SSH (seit 2026-12-05 grün, siehe `CICDKube.md`)
 - `tsc --noEmit` fehlerfrei
 
 **Offen (siehe `.ai/tasks.md`):**
