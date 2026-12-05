@@ -269,12 +269,30 @@ from="100.64.0.0/10,127.0.0.1",restrict,command="/usr/local/bin/markone-deploy" 
 
 Selbst mit dem privaten Schlüssel lässt sich also nur ein bereits gebautes Image aus GHCR ausrollen.
 
+### Tailscale-Zugriffsregeln
+
+Der GitHub-Runner tritt dem Tailnet bei jedem Lauf als kurzlebiges Gerät bei (Auth-Key: reusable, ephemeral, Tag `tag:ci`). Die Richtlinie beschränkt ihn auf genau einen Port:
+
+```json
+"grants": [
+  {"src": ["autogroup:member"], "dst": ["*"], "ip": ["*"]},
+  {"src": ["tag:ci"], "dst": ["tag:k3s"], "ip": ["tcp:2222"]},
+],
+"tests": [
+  {"src": "tag:ci", "accept": ["tag:k3s:2222"], "deny": ["tag:k3s:22", "tag:k3s:6443", "tag:k3s:5678"]},
+],
+```
+
+- Eigene, nicht getaggte Geräte dürfen weiterhin alles
+- Der K3s-Host trägt `tag:k3s`, der Runner `tag:ci`: Er erreicht nur den Deploy-SSH-Port, nicht die K3s-API, andere Dienste in WSL oder weitere Geräte
+- Die `tests` prüft Tailscale bei jedem Speichern der Richtlinie
+
 ### GitHub Secrets
 
 | Name | Beschreibung |
 |---|---|
 | `GHCR_TOKEN` | Personal Access Token mit `write:packages` |
-| `TS_AUTH_KEY` | Tailscale Auth Key (reusable + ephemeral, max. 90 Tage gültig, rechtzeitig erneuern) |
+| `TS_AUTH_KEY` | Tailscale Auth Key (reusable + ephemeral, Tag `tag:ci`, max. 90 Tage gültig, rechtzeitig erneuern) |
 | `DEPLOY_SSH_KEY` | Privater Deploy-Key (`~/.ssh/github_actions`) |
 | `DEPLOY_SSH_USER` | SSH-User auf dem K3s-Host |
 | `DEPLOY_HOST` | Tailscale-IP des K3s-Hosts |
